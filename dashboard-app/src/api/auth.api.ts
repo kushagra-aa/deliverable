@@ -1,6 +1,7 @@
 import type {
   LoginResponseType,
   UserResponseType,
+  UserRoleEnum,
 } from "@/types/entities/user.entity";
 import { APIClient, ApiError } from ".";
 
@@ -15,6 +16,20 @@ export async function login(payload: { username: string; password: string }) {
     localStorage.setItem("access", res.access);
     localStorage.setItem("refresh", res.refresh);
     localStorage.setItem("user", JSON.stringify(res.user));
+    return res.user;
+  } catch (e) {
+    const err = e as ApiError;
+    return (err.data?.detail as unknown as string) || err.message;
+  }
+}
+
+export async function register(payload: {
+  username: string;
+  password: string;
+  role: UserRoleEnum;
+}) {
+  try {
+    const res = await api.post<LoginResponseType>("/auth/register/", payload);
     return res.user;
   } catch (e) {
     const err = e as ApiError;

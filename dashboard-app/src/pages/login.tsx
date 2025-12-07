@@ -3,16 +3,11 @@ import PasswordInput from "@/components/form/PasswordInput";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { loginSchema } from "@/lib/schemas";
 import { USER_LANDING_PAGES } from "@/router";
 import { useForm } from "@tanstack/react-form";
 import { useState } from "react";
-import { useNavigate } from "react-router";
-import { z } from "zod";
-
-const schema = z.object({
-  username: z.string().min(2),
-  password: z.string().min(2),
-});
+import { Link, useNavigate } from "react-router";
 
 export default function LoginPage() {
   const [formError, setFormError] = useState<string | null>(null);
@@ -29,7 +24,7 @@ export default function LoginPage() {
       else navigate(USER_LANDING_PAGES[user.role]);
       setIsLoading(false);
     },
-    validators: { onChange: schema },
+    validators: { onChange: loginSchema },
   });
 
   return (
@@ -94,6 +89,9 @@ export default function LoginPage() {
             {isLoading ? "Loading..." : "Login"}
           </Button>
         </form>
+        <p>
+          Don't have an Account? <Link to={"/register"}>Signup</Link>
+        </p>
       </Card>
     </div>
   );

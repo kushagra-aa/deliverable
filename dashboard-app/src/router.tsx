@@ -15,6 +15,7 @@ import { MainLayout } from "./layouts/MainLayout";
 
 // Lazy load pages
 const LoginPage = lazy(() => import("@/pages/login"));
+const RegisterPage = lazy(() => import("@/pages/register"));
 const AdminPage = lazy(() => import("@/pages/admin-landing"));
 const BusinessPage = lazy(() => import("@/pages/business-landing"));
 const DriverPage = lazy(() => import("@/pages/driver-landing"));
@@ -109,6 +110,15 @@ const routes: RouteObject[] = [
         element: (
           <Suspense fallback={<PageLoader />}>
             <LoginPage />
+          </Suspense>
+        ),
+        errorElement: <PageError />,
+      },
+      {
+        path: "/register",
+        element: (
+          <Suspense fallback={<PageLoader />}>
+            <RegisterPage />
           </Suspense>
         ),
         errorElement: <PageError />,

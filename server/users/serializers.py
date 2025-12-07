@@ -17,6 +17,24 @@ class UserSerializer(serializers.ModelSerializer):
         return super().create(validated_data)
 
 
+class SignupSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'password', 'role']
+
+    def validate_role(self, role):
+        if role not in ['BUSINESS', 'DRIVER']:
+            raise serializers.ValidationError(
+                "Only BUSINESS or DRIVER accounts can be created via signup")
+        return role
+
+    def create(self, validated_data):
+        validated_data['password'] = make_password(validated_data['password'])
+        return User.objects.create(**validated_data)
+
+
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     @classmethod
     def get_token(cls, user):

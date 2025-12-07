@@ -41,7 +41,7 @@ export default function DriverOrders() {
       </div>
       <div className="overflow-scroll max-w-[100vw] p-4">
         {!orders.length && (
-          <Card className="p-1 border-0 sm:border sm:p-4 overflow-scroll">
+          <Card className="p-6 border-0 sm:border overflow-scroll">
             <p>No orders available. Please waitfor more...</p>
           </Card>
         )}
