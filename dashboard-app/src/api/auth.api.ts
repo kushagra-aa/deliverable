@@ -5,7 +5,7 @@ import type {
 } from "@/types/entities/user.entity";
 import { APIClient, ApiError } from ".";
 
-const api = new APIClient("http://localhost:8000");
+const api = new APIClient(import.meta.env.VITE_API_URL || "http://localhost:8000");
 
 export async function login(payload: { username: string; password: string }) {
   try {

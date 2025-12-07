@@ -2,7 +2,7 @@ import type { OrderInput } from "@/lib/schemas";
 import type { OrderStatusEnum, OrderType } from "@/types/entities/order.entity";
 import { APIClient } from ".";
 
-const api = new APIClient("http://localhost:8000");
+const api = new APIClient(import.meta.env.VITE_API_URL || "http://localhost:8000");
 
 export async function createOrder(data: OrderInput) {
   const res = await api.post<OrderType>("/orders/", data);

@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./server
+    container_name: deliverables_backend
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./server:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./server/.env
+    depends_on: []
+    restart: always
+
+  dashboard:
+    build: ./dashboard-app
+    container_name: deliverables_dashboard
+    command: npm run dev -- --host 0.0.0.0
+    volumes:
+      - ./dashboard-app:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    env_file:
+      - ./dashboard-app/.env
+    depends_on:
+      - backend
+    restart: always

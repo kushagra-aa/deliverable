@@ -100,6 +100,9 @@ export class APIClient {
           switch (error.response.status) {
             case 401:
               // Unauthorized: e.g., redirect to login page
+              localStorage.removeItem("access");
+              localStorage.removeItem("refresh");
+              localStorage.removeItem("user");
               console.error("Unauthorized: Please log in again.");
               break;
             case 403:
