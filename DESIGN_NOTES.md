@@ -1,5 +1,7 @@
 # Design Decisions
 
+> I misread the "Admin can assign/unassign drivers" part and made it so that Drivers can see the available orders list and pick orders. Although admin can still Assign drivers to the order from Admin Panel.
+
 ## Tech Stack
 
 ### FrontEnd
