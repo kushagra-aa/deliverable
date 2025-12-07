@@ -2,21 +2,30 @@ import type {
   LoginResponseType,
   UserResponseType,
 } from "@/types/entities/user.entity";
-import { APIClient } from ".";
+import { APIClient, ApiError } from ".";
 
 const api = new APIClient("http://localhost:8000");
 
 export async function login(payload: { username: string; password: string }) {
-  const res = await api.post<LoginResponseType>("/auth/login/", payload);
-  if (!["BUSINESS", "DRIVER"].includes(res.user.role)) {
-    res.user.role = "ADMIN";
+  try {
+    const res = await api.post<LoginResponseType>("/auth/login/", payload);
+    if (!["BUSINESS", "DRIVER"].includes(res.user.role)) {
+      res.user.role = "ADMIN";
+    }
+    localStorage.setItem("access", res.access);
+    localStorage.setItem("refresh", res.refresh);
+    localStorage.setItem("user", JSON.stringify(res.user));
+    return res.user;
+  } catch (e) {
+    const err = e as ApiError;
+    return (err.data?.detail as unknown as string) || err.message;
   }
-  localStorage.setItem("access", res.access);
-  localStorage.setItem("refresh", res.refresh);
-  localStorage.setItem("user", JSON.stringify(res.user));
-  return res.user;
 }
 
+export async function getMe(): Promise<UserResponseType | null> {
+  const res = await api.get<UserResponseType>("/users/me");
+  return res || null;
+}
 export function getUser(): UserResponseType | null {
   const data = localStorage.getItem("user");
   return data ? JSON.parse(data) : null;

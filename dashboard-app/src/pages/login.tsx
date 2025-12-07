@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { USER_LANDING_PAGES } from "@/router";
 import { useForm } from "@tanstack/react-form";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import { z } from "zod";
 
@@ -14,19 +15,26 @@ const schema = z.object({
 });
 
 export default function LoginPage() {
+  const [formError, setFormError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
   const navigate = useNavigate();
   const form = useForm({
     defaultValues: { username: "", password: "" },
     onSubmit: async ({ value }) => {
+      setIsLoading(true);
+      setFormError(null);
       const user = await login(value);
-      navigate(USER_LANDING_PAGES[user.role]);
+      if (typeof user === "string") setFormError(user);
+      else navigate(USER_LANDING_PAGES[user.role]);
+      setIsLoading(false);
     },
     validators: { onChange: schema },
   });
 
   return (
     <div className="flex h-screen items-center justify-center">
-      <Card className="w-[380px] p-4 space-y-4">
+      <Card className="w-[380px] p-4">
         <h2 className="text-2xl font-bold">Deliverables Login</h2>
         <form
           onSubmit={(e) => {
@@ -50,6 +58,11 @@ export default function LoginPage() {
                   onBlur={field.handleBlur}
                   onChange={(e) => field.handleChange(e.target.value)}
                 />
+                {field.state.meta.errors.length > 0 && (
+                  <p className={"text-red-500"}>
+                    {field.state.meta.errors.map((e) => e?.message).join(", ")}
+                  </p>
+                )}
               </>
             )}
           </form.Field>
@@ -68,11 +81,17 @@ export default function LoginPage() {
                   onBlur={field.handleBlur}
                   onChange={(e) => field.handleChange(e.target.value)}
                 />
+                {field.state.meta.errors.length > 0 && (
+                  <p className={"text-red-500"}>
+                    {field.state.meta.errors.map((e) => e?.message).join(", ")}
+                  </p>
+                )}
               </>
             )}
           </form.Field>
-          <Button type="submit" className="w-full">
-            Login
+          {formError && <p className={"text-red-500"}>{formError}</p>}
+          <Button disabled={isLoading} type="submit" className="w-full mt-4">
+            {isLoading ? "Loading..." : "Login"}
           </Button>
         </form>
       </Card>
