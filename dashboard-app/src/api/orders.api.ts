@@ -8,6 +8,16 @@ export async function createOrder(data: OrderInput) {
   const res = await api.post<OrderType>("/orders/", data);
   return res;
 }
+export async function acceptOrder(id: number) {
+  const res = await api.post<OrderType>(`/orders/${id}/accept/`);
+  return res;
+}
+
+export async function changeOrderStatus(id: number) {
+  const res = await api.post<OrderType>(`/orders/${id}/next_status/`);
+  return res;
+}
+
 export async function getOrders(status?: OrderStatusEnum, available?: string) {
   const params = new URLSearchParams();
 

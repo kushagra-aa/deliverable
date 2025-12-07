@@ -1,39 +1,10 @@
-import { useForm } from "@tanstack/react-form";
-import { useMutation } from "@tanstack/react-query";
-import { queryClient } from "../queryClient";
-
-// ShadCN UI
-import { createOrder } from "@/api/orders.api";
-import { OrderSchema } from "@/lib/schemas";
-import { useNavigate } from "react-router";
+import { useAddOrder } from "@/hooks/useOrders";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { Input } from "../components/ui/input";
 
 export default function AddOrder() {
-  const navigate = useNavigate();
-
-  // Mutation
-  const mutation = useMutation({
-    mutationFn: createOrder,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["orders"] });
-      navigate("/business");
-    },
-  });
-
-  // TanStack Form
-  const form = useForm({
-    defaultValues: {
-      pickup_address: "",
-      drop_address: "",
-      customer_name: "",
-      phone: "",
-      weight: 0,
-    },
-    validators: { onChange: OrderSchema },
-    onSubmit: ({ value }) => mutation.mutate(value),
-  });
+  const { form, isPending } = useAddOrder();
 
   return (
     <div className="flex justify-center items-center py-10">
@@ -168,12 +139,8 @@ export default function AddOrder() {
               </>
             )}
           </form.Field>
-          <Button
-            type="submit"
-            disabled={mutation.isPending}
-            className="w-full"
-          >
-            {mutation.isPending ? "Creating..." : "Create Order"}
+          <Button type="submit" disabled={isPending} className="w-full">
+            {isPending ? "Creating..." : "Create Order"}
           </Button>
         </form>
       </Card>

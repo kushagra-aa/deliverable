@@ -57,7 +57,6 @@ export class APIClient {
 
   constructor(baseURL?: string) {
     this.baseURL = baseURL;
-    console.log("baseURL :>> ", baseURL);
     this.axiosInstance = axios.create({
       baseURL,
       headers: DEFAULT_HEADERS,
@@ -65,7 +64,6 @@ export class APIClient {
       // ? For Cookies
       // withCredentials: true,
     });
-    console.log("this.axiosInstance.baseURL :>> ", this.axiosInstance.getUri());
     this.axiosInstance.interceptors.request.use((config) => {
       const token = localStorage.getItem("access");
       if (token) config.headers.Authorization = `Bearer ${token}`;

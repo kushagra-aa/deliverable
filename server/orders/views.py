@@ -70,7 +70,7 @@ class OrderViewSet(ModelViewSet):
     def accept(self, request, pk=None):
         if request.user.role != 'DRIVER':
             return Response({"error": "Only drivers can accept orders"}, status=403)
-        order = self.get_object()
+        order = DeliveryOrder.objects.get(pk=pk)
         if order.status != 'CREATED':
             return Response({"error": "Order cannot be accepted"}, status=400)
 
@@ -81,7 +81,7 @@ class OrderViewSet(ModelViewSet):
 
     @action(detail=True, methods=['post'])
     def next_status(self, request, pk=None):
-        order = self.get_object()
+        order = DeliveryOrder.objects.get(pk=pk)
         current = order.status
 
         if current not in ALLOWED_TRANSITIONS:

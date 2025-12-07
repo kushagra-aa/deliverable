@@ -18,6 +18,7 @@ const LoginPage = lazy(() => import("@/pages/login"));
 const AdminPage = lazy(() => import("@/pages/admin-landing"));
 const BusinessPage = lazy(() => import("@/pages/business-landing"));
 const DriverPage = lazy(() => import("@/pages/driver-landing"));
+const DriversOrdersPage = lazy(() => import("@/pages/driver-orders"));
 const AddOrderPage = lazy(() => import("@/pages/add-order"));
 
 export const USER_LANDING_PAGES: Record<UserRoleEnum, string> = {
@@ -74,7 +75,7 @@ const routes: RouteObject[] = [
             element: (
               <ProtectedRoute roles={["DRIVER"]}>
                 <Suspense fallback={<PageLoader />}>
-                  <AddOrderPage />
+                  <DriversOrdersPage />
                 </Suspense>
               </ProtectedRoute>
             ),
