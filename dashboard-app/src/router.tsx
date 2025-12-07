@@ -17,11 +17,13 @@ import { MainLayout } from "./layouts/MainLayout";
 const LoginPage = lazy(() => import("@/pages/login"));
 const AdminPage = lazy(() => import("@/pages/admin-landing"));
 const BusinessPage = lazy(() => import("@/pages/business-landing"));
+const DriverPage = lazy(() => import("@/pages/driver-landing"));
+const AddOrderPage = lazy(() => import("@/pages/add-order"));
 
 export const USER_LANDING_PAGES: Record<UserRoleEnum, string> = {
   ADMIN: "/",
   BUSINESS: "/business",
-  DRIVER: "/driver",
+  DRIVER: "/rider",
 };
 
 const routes: RouteObject[] = [
@@ -31,13 +33,53 @@ const routes: RouteObject[] = [
     children: [
       {
         path: "/business",
-        element: (
-          <ProtectedRoute roles={["BUSINESS"]}>
-            <Suspense fallback={<PageLoader />}>
-              <BusinessPage />
-            </Suspense>
-          </ProtectedRoute>
-        ),
+        children: [
+          {
+            path: "",
+            element: (
+              <ProtectedRoute roles={["BUSINESS"]}>
+                <Suspense fallback={<PageLoader />}>
+                  <BusinessPage />
+                </Suspense>
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "add-order",
+            element: (
+              <ProtectedRoute roles={["BUSINESS"]}>
+                <Suspense fallback={<PageLoader />}>
+                  <AddOrderPage />
+                </Suspense>
+              </ProtectedRoute>
+            ),
+          },
+        ],
+      },
+      {
+        path: "/rider",
+        children: [
+          {
+            path: "",
+            element: (
+              <ProtectedRoute roles={["DRIVER"]}>
+                <Suspense fallback={<PageLoader />}>
+                  <DriverPage />
+                </Suspense>
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "my-orders",
+            element: (
+              <ProtectedRoute roles={["DRIVER"]}>
+                <Suspense fallback={<PageLoader />}>
+                  <AddOrderPage />
+                </Suspense>
+              </ProtectedRoute>
+            ),
+          },
+        ],
       },
       {
         element: <AdminLayout />,

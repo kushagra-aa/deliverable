@@ -6,7 +6,6 @@ export function MainLayout() {
       {/* <NavBar /> */}
       <main
         style={{
-          padding: "1rem",
           display: "grid",
           placeItems: "center",
           width: "100vw",
